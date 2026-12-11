@@ -6,6 +6,7 @@
 # 不看：這輪不是老闆講話開始的（別的視窗傳話、背景工作、排程、壓縮）、這輪 AI 沒寫字、沒開這個選裝。
 # 自己出錯就放行。關掉：把「固定開頭」寫進 ~/.claude/角色機_不要裝.txt 再跑一次安裝。
 import json, os, re, sys
+from 範圍 import 在工作資料夾
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAG = "上一則沒有固定開頭"
@@ -22,7 +23,7 @@ def main():
     except Exception:
         return
     boss, sid, path = cfg.get("boss") or "老闆", d.get("session_id") or "", d.get("transcript_path") or ""
-    if not sid or not os.path.exists(path):
+    if not sid or not os.path.exists(path) or not 在工作資料夾(d.get("cwd")):
         return
     sys.path.insert(0, HERE)
     import 這輪

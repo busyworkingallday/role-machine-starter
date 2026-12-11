@@ -4,6 +4,7 @@
 # 標題有「總入口」的不擋（總入口是固定視窗）。
 # 關掉：刪 ~/.claude/settings.json 裡指向這支的那一段。
 import glob, json, os, sys
+from 範圍 import 在工作資料夾
 
 SESS = os.path.expanduser("~/Library/Application Support/Claude/claude-code-sessions")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,7 +57,7 @@ def main():
         inp = json.load(sys.stdin)
     except Exception:
         return
-    if inp.get("stop_hook_active") or not inp.get("session_id"):
+    if inp.get("stop_hook_active") or not inp.get("session_id") or not 在工作資料夾(inp.get("cwd")):
         return
     d = lookup(inp["session_id"])
     if not d:

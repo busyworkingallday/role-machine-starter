@@ -10,6 +10,7 @@
 # 同一則只擋一次（stop_hook_active）。自己出錯就放行。
 # 關掉：刪 ~/.claude/settings.json hooks.Stop 裡指向這支的那段。
 import json, os, re, sys
+from 範圍 import 在工作資料夾
 
 WORD = r"[A-Za-z][A-Za-z'’\-]*"
 RUN = re.compile(r"(?:%s[ ,;:.!?()\"/]+){5,}%s" % (WORD, WORD))
@@ -110,7 +111,7 @@ def main():
         d = json.load(sys.stdin)
     except Exception:
         return
-    if d.get("stop_hook_active") or not d.get("transcript_path"):
+    if d.get("stop_hook_active") or not d.get("transcript_path") or not 在工作資料夾(d.get("cwd")):
         return
     try:
         said = said_this_turn(d["transcript_path"])

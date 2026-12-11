@@ -6,6 +6,7 @@
 # 1、4 看的是檔案大小和工具動作，所以照舊擋；3 是看老闆講的字，只提醒；2 要搬很多東西，不能叫 AI 自己動手，只提醒。
 # 排程自動跑的視窗不擋。關掉：刪 ~/.claude/settings.json 裡指向這支的那一段
 import datetime, glob, hashlib, json, os, re, sys
+from 範圍 import 在工作資料夾
 
 HOOKS = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HOOKS, "state")
@@ -99,7 +100,7 @@ def main():
         cfg = json.load(open(os.path.expanduser("~/.claude/角色機設定.json"), encoding="utf-8"))
     except Exception:
         return
-    if inp.get("stop_hook_active"):
+    if inp.get("stop_hook_active") or not 在工作資料夾(inp.get("cwd")):
         return
     path, sid = inp.get("transcript_path") or "", inp.get("session_id") or "x"
     if not os.path.exists(path):

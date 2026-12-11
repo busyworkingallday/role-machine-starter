@@ -38,7 +38,7 @@ D=$(date +%Y-%m-%d); n=0
 YES="$HOME/.claude/角色機_要裝.txt"; NO="$HOME/.claude/角色機_不要裝.txt"; touch "$YES" "$NO"
 OPT=$(grep -v '^#' "$HERE/選裝.txt" 2>/dev/null | cut -f1); PENDING=""
 opt_name() { case "$1" in 討論守門) echo 討論模式 ;; 固定開頭檢查) echo 固定開頭 ;; *) echo "$1" ;; esac; }
-for f in 開工.py 收工.py 記進度.sh 加規則.sh 取名.py 這輪.py 提醒.py 標題檢查.py 講中文檢查.py 主線符號.py 開桌面視窗.sh 討論守門.py 固定開頭檢查.py; do
+for f in 範圍.py 開工.py 收工.py 記進度.sh 加規則.sh 取名.py 這輪.py 提醒.py 標題檢查.py 講中文檢查.py 主線符號.py 開桌面視窗.sh 討論守門.py 固定開頭檢查.py; do
   dst="$HOME/.claude/hooks/角色機/$f"; k=$(opt_name "${f%.*}")
   grep -qxF "$k" "$NO" && continue
   if echo "$OPT" | grep -qxF "$k" && ! grep -qxF "$k" "$YES"; then
@@ -172,7 +172,7 @@ import re
 rule = re.sub(r"^<!--選裝:(.+?)-->\n(.*?)(?:^<!--否則-->\n(.*?))?^<!--/選裝-->\n?",
               lambda m: m.group(2) if (m.group(1) in ok and m.group(1) not in no) else (m.group(3) or ""),
               rule, flags=re.M | re.S)
-rule = rule.replace("<入門包位置>", here).replace("老闆", boss).strip()
+rule = rule.replace("<入門包位置>", here).replace("<工作資料夾>", root).replace("老闆", boss).strip()
 rule += f"\n\n> 規格和指令裡寫的「老闆」，就是{boss}。"
 block = f"{A}\n{rule}\n{B}"
 p = f"{home}/.claude/CLAUDE.md"

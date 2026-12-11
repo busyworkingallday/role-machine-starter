@@ -2,6 +2,7 @@
 # 開工自動跑：把最近 2 天的進度日誌和開工步驟交給新視窗；對話壓縮後也跑，提醒重讀筆記本和規格
 # 關掉：刪 ~/.claude/settings.json 裡指向這支的那一段
 import datetime, json, os, sys
+from 範圍 import 在工作資料夾
 
 MAX_LINES = 40
 
@@ -16,6 +17,8 @@ try:
     inp = json.load(sys.stdin)
 except Exception:
     inp = {}
+if not 在工作資料夾(inp.get("cwd")):
+    sys.exit(0)
 
 today = datetime.date.today()
 rows = []

@@ -7,6 +7,7 @@
 # 不擋：總入口、排程（標題【開頭或有 scheduledTaskId）、還沒照「任務｜名字」寫的（歸 標題檢查.py）。
 # 關掉：刪 settings.json 裡 hooks.Stop 指向這支的那段。狀態在同資料夾 state_sym/。
 import glob, json, os, re, sys
+from 範圍 import 在工作資料夾
 
 def _talked(inp):  # 排程開的視窗，老闆後來進去講過話沒
     try:
@@ -114,7 +115,7 @@ def hook():
         inp = json.load(sys.stdin)
     except Exception:
         return
-    if inp.get("stop_hook_active"):
+    if inp.get("stop_hook_active") or not 在工作資料夾(inp.get("cwd")):
         return
     allx = load()
     me = next((d for d in allx.values() if d.get("cliSessionId") == inp.get("session_id")), None)

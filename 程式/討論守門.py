@@ -7,6 +7,7 @@
 # 每次擋記一行到 state/擋人紀錄.txt。沒開這個選裝、記號壞了、清不掉記號、讀不到對話紀錄，一律放行。
 # 關掉：把「討論模式」寫進 ~/.claude/角色機_不要裝.txt 再跑一次安裝。
 import datetime, json, os, re, sys, time
+from 範圍 import 在工作資料夾
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ALLOW = re.compile(r"筆記|笔记|進度日誌|进度日志")
@@ -34,6 +35,8 @@ def main():
             return
         d = json.load(sys.stdin)
     except Exception:
+        return
+    if not 在工作資料夾(d.get("cwd")):
         return
     sid = d.get("session_id") or ""
     f = os.path.join(HERE, "state", "討論", re.sub(r"[^0-9A-Za-z_-]", "_", sid or "x"))

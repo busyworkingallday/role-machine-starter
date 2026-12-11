@@ -8,6 +8,7 @@
 # 待提醒裡屬於選裝的（固定開頭、講中文），那個選裝現在關了就丟掉不送。選裝沒開就不做那段；自己出錯就放行。
 # 關掉：刪 ~/.claude/settings.json hooks.UserPromptSubmit 裡指向這支的那段。
 import json, os, re, sys, time
+from 範圍 import 在工作資料夾
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MARK_DIR = os.path.join(HERE, "state", "討論")
@@ -45,6 +46,8 @@ def main():
     try:
         d = json.load(sys.stdin)
     except Exception:
+        return
+    if not 在工作資料夾(d.get("cwd")):
         return
     prompt = d.get("prompt") or ""
     sid = d.get("session_id") or ""
